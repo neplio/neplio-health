@@ -5,6 +5,7 @@ const KEY = 'neplio-health/v1'
 
 const initial = () => ({
   startDate: profile.defaultStartDate,
+  defaultStartDate: profile.defaultStartDate,
   log: {},       // { [day]: { morningWalk, eveningWalk, water, clean, dinnerBy9, steps, meals: {breakfast: true}, note } }
   weighIns: { 1: { weight: profile.startWeightKg, waist: '' } },
   stock: Object.fromEntries(inventory.map((i) => [i.id, i.stock])),
@@ -14,7 +15,12 @@ const initial = () => ({
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY))
-    if (saved) return { ...initial(), ...saved, stock: { ...initial().stock, ...saved.stock } }
+    if (saved) {
+      // If the user never picked their own date, follow the plan's default start date.
+      const seenDefault = saved.defaultStartDate ?? '2026-10-21'
+      const startDate = saved.startDate === seenDefault ? profile.defaultStartDate : saved.startDate
+      return { ...initial(), ...saved, startDate, defaultStartDate: profile.defaultStartDate, stock: { ...initial().stock, ...saved.stock } }
+    }
   } catch {}
   return initial()
 }
