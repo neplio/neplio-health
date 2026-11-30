@@ -3,15 +3,14 @@ import dietRoster from '../data/dietRoster.json'
 import exerciseRoster from '../data/exerciseRoster.json'
 import recipes from '../data/recipes.json'
 import inventory from '../data/inventory.json'
+import timetable from '../data/timetable.json'
 
-export const MEALS = ['breakfast', 'fruit', 'lunch', 'snack', 'dinner']
-export const MEAL_LABELS = {
-  breakfast: 'Breakfast · 6:50',
-  fruit: 'Fruit · 10:30',
-  lunch: 'Lunch · 1:30',
-  snack: 'Snack · 4:30',
-  dinner: 'Dinner · 8:30',
-}
+// Meal order and times come from timetable.json, so changing a time there updates every page.
+const mealSlots = timetable.filter((s) => s.meal)
+const to12h = (t) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}` }
+const NAMES = { breakfast: 'Breakfast', fruit: 'Fruit', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' }
+export const MEALS = mealSlots.map((s) => s.meal)
+export const MEAL_LABELS = Object.fromEntries(mealSlots.map((s) => [s.meal, `${NAMES[s.meal]} · ${to12h(s.time)}`]))
 export const HABITS = [
   { id: 'morningWalk', label: 'Morning walk' },
   { id: 'eveningWalk', label: 'Evening walk' },
