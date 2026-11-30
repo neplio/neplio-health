@@ -2,3 +2,5 @@ node_modules
 dist
 .vercel
 docs
+.vercel.old-team
+.env*
