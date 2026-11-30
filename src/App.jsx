@@ -33,7 +33,7 @@ export default function App() {
   return (
     <div className="app">
       <nav className="nav">
-        <span className="brand">{profile.name}<em>/ 30 days</em></span>
+        <span className="brand">{profile.name}<em>/ {profile.durationDays} days</em></span>
         <div className="tabs">
           {TABS.map((t) => (
             <a key={t.id} href={`#${t.id}`} className={tab === t.id ? 'on' : ''}>{t.label}</a>

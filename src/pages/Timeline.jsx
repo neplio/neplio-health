@@ -22,7 +22,7 @@ export default function Timeline() {
   return (
     <>
       <header className="page-head">
-        <p className="eyebrow">Same schedule all 30 days</p>
+        <p className="eyebrow">Same schedule all {profile.durationDays} days</p>
         <h1>Timeline</h1>
       </header>
 
@@ -44,7 +44,7 @@ export default function Timeline() {
         </section>
 
         <section>
-          <h2>30 days</h2>
+          <h2>{profile.durationDays} days</h2>
           <div className="days">
             {Array.from({ length: profile.durationDays }, (_, i) => i + 1).map((d) => {
               const score = dayScore(state.log[d])

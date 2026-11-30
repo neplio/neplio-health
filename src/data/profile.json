@@ -3,8 +3,10 @@
   "startWeightKg": 87,
   "height": "5 ft 9 in",
   "bmi": 28.4,
-  "goal": "Lose 4–6 kg in 30 days",
-  "durationDays": 30,
+  "goal": "Lose 8–10 kg in 100 days",
+  "goalKg": "8–10 kg",
+  "targetLossKg": 10,
+  "durationDays": 100,
   "defaultStartDate": "2026-11-30",
   "dailyTargets": {
     "kcal": "1,700–1,800",
@@ -15,8 +17,8 @@
   },
   "expectations": [
     "Days 1–7: 1.5–2.5 kg (mostly water from cutting salt, sugar, refined carbs)",
-    "Days 8–30: 0.5–1 kg per week of real fat loss",
-    "Keep the routine after Day 30 — 10 kg is realistic in 2.5–3 months"
+    "Days 8–100: 0.5–1 kg per week of real fat loss",
+    "By Day 100: 8–10 kg down is realistic — keep the routine going after that"
   ],
   "rules": [
     "No added sugar — no sugar in tea, no mithai, no cold drinks or packaged juice",
@@ -26,5 +28,5 @@
     "Less salt — no pickle or papad"
   ],
   "safety": "Stop the walk and eat something if you feel dizzy, faint, have chest pain, or a racing heart. See a doctor if it happens again.",
-  "weighInDays": [1, 8, 15, 22, 29, 31]
+  "weighInDays": [1, 8, 15, 22, 29, 36, 43, 50, 57, 64, 71, 78, 85, 92, 99, 100]
 }

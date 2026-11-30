@@ -1,6 +1,6 @@
 # Neplio Health
 
-A frontend-only tracker for the 30-day fat loss roster (`docs/21-Day Fat Loss Roster — Dipesh.docx`).
+A frontend-only tracker for the 100-day fat loss roster (`docs/21-Day Fat Loss Roster — Dipesh.docx`).
 React + Vite, no backend.
 
 ```
@@ -14,9 +14,9 @@ npm run build    # static site in dist/
 | Tab       | For       | What it does |
 |-----------|-----------|--------------|
 | Me        | you       | Today's day number, checklist, meals, steps, note, rules, start date |
-| Food      | you       | 30-day diet roster; tap a meal to mark it eaten; swap options |
+| Food      | you       | 100-day diet roster; tap a meal to mark it eaten; swap options |
 | Exercise  | you       | Walk roster by week; tick walks, log steps |
-| Timeline  | you       | Daily timetable with a "now" marker, 30-day progress grid, weigh-ins + chart |
+| Timeline  | you       | Daily timetable with a "now" marker, 100-day progress grid, weigh-ins + chart |
 | Kitchen   | the cook  | Menu per day with ingredient quantities, shopping list (3/7 days), inventory with stock levels |
 
 ## File-driven data
@@ -24,7 +24,7 @@ npm run build    # static site in dist/
 The plan itself lives in `src/data/*.json` — edit these to change the plan:
 
 - `profile.json` — targets, rules, start date, weigh-in days
-- `dietRoster.json` / `exerciseRoster.json` — the 30-day rosters
+- `dietRoster.json` / `exerciseRoster.json` — the 100-day rosters
 - `mealOptions.json` — swap options and notes
 - `timetable.json` — the daily schedule
 - `recipes.json` — ingredients per dish (drives the cook's shopping list)

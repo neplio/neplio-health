@@ -268,5 +268,635 @@
     "steps": 11000,
     "easy": false,
     "stairs": true
+  },
+  {
+    "day": 31,
+    "week": 5,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 32,
+    "week": 5,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 33,
+    "week": 5,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 34,
+    "week": 5,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 35,
+    "week": 5,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 36,
+    "week": 6,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 37,
+    "week": 6,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 38,
+    "week": 6,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 39,
+    "week": 6,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 40,
+    "week": 6,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 41,
+    "week": 6,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 42,
+    "week": 6,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 43,
+    "week": 7,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 44,
+    "week": 7,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 45,
+    "week": 7,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 46,
+    "week": 7,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 47,
+    "week": 7,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 48,
+    "week": 7,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 49,
+    "week": 7,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 50,
+    "week": 8,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 51,
+    "week": 8,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 52,
+    "week": 8,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 53,
+    "week": 8,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 54,
+    "week": 8,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 55,
+    "week": 8,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 56,
+    "week": 8,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 57,
+    "week": 9,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 58,
+    "week": 9,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 59,
+    "week": 9,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 60,
+    "week": 9,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 61,
+    "week": 9,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 62,
+    "week": 9,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 63,
+    "week": 9,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 64,
+    "week": 10,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 65,
+    "week": 10,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 66,
+    "week": 10,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 67,
+    "week": 10,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 68,
+    "week": 10,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 69,
+    "week": 10,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 70,
+    "week": 10,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 71,
+    "week": 11,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 72,
+    "week": 11,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 73,
+    "week": 11,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 74,
+    "week": 11,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 75,
+    "week": 11,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 76,
+    "week": 11,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 77,
+    "week": 11,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 78,
+    "week": 12,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 79,
+    "week": 12,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 80,
+    "week": 12,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 81,
+    "week": 12,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 82,
+    "week": 12,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 83,
+    "week": 12,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 84,
+    "week": 12,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 85,
+    "week": 13,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 86,
+    "week": 13,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 87,
+    "week": 13,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 88,
+    "week": 13,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 89,
+    "week": 13,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 90,
+    "week": 13,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 91,
+    "week": 13,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 92,
+    "week": 14,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 93,
+    "week": 14,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 94,
+    "week": 14,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 95,
+    "week": 14,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 96,
+    "week": 14,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 97,
+    "week": 14,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 98,
+    "week": 14,
+    "morningWalkMin": 35,
+    "eveningWalkMin": 25,
+    "steps": 9500,
+    "easy": true,
+    "stairs": true
+  },
+  {
+    "day": 99,
+    "week": 15,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
+  },
+  {
+    "day": 100,
+    "week": 15,
+    "morningWalkMin": 40,
+    "eveningWalkMin": 30,
+    "steps": 11000,
+    "easy": false,
+    "stairs": true
   }
 ]

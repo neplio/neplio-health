@@ -20,14 +20,14 @@ export default function Me() {
         <h1>
           {rawDay < 1 ? `Starts in ${1 - rawDay} day${rawDay === 0 ? '' : 's'}` : rawDay > profile.durationDays ? 'Plan complete' : `Day ${day} of ${profile.durationDays}`}
         </h1>
-        <div className="progress"><span style={{ width: `${(Math.max(0, Math.min(rawDay, 30)) / 30) * 100}%` }} /></div>
+        <div className="progress"><span style={{ width: `${(Math.max(0, Math.min(rawDay, profile.durationDays)) / profile.durationDays) * 100}%` }} /></div>
       </header>
 
       <section className="stats">
         <Stat label="Start" value={`${profile.startWeightKg} kg`} />
         <Stat label="Lost so far" value={`${lost} kg`} />
         <Stat label="Perfect days" value={wins} />
-        <Stat label="Goal" value="4–6 kg" />
+        <Stat label="Goal" value={profile.goalKg} />
       </section>
 
       <div className="grid-2">
