@@ -1,17 +1,21 @@
 import { useStore } from '../store'
 import Check from '../components/Check'
-import { profile, diet, exercise, clampDay, dayForDate, dateForDay, fmtDay, MEALS, MEAL_LABELS, HABITS, dayScore } from '../lib/plan'
+import { profile, diet, exercise, clampDay, dayForDate, dateForDay, fmtDay, MEALS, MEAL_LABELS, HABITS, dayScore, weightSeries } from '../lib/plan'
 
 export default function Me() {
-  const { state, updateDay, toggleMeal } = useStore()
+  const { state, updateDay, toggleMeal, setWeighIn } = useStore()
   const rawDay = dayForDate(state.startDate)
   const day = clampDay(rawDay)
   const entry = state.log[day] || {}
   const d = diet(day)
   const ex = exercise(day)
   const wins = Object.values(state.log).filter((e) => dayScore(e) === 1).length
-  const latest = [...profile.weighInDays].reverse().find((n) => state.weighIns[n]?.weight)
-  const lost = latest ? (profile.startWeightKg - parseFloat(state.weighIns[latest].weight)).toFixed(1) : 0
+  const weights = weightSeries(state.weighIns)
+  const latest = weights.at(-1)
+  const lost = latest ? (profile.startWeightKg - latest.w).toFixed(1) : 0
+  const prev = [...weights].reverse().find((p) => p.day < day)
+  const todayW = parseFloat(state.weighIns[day]?.weight)
+  const change = prev && !isNaN(todayW) ? todayW - prev.w : null
 
   return (
     <>
@@ -43,6 +47,11 @@ export default function Me() {
               <span>Steps <small>target {ex.steps.toLocaleString()}</small></span>
               <input type="number" inputMode="numeric" placeholder="0" value={entry.steps || ''}
                 onChange={(e) => updateDay(day, { steps: e.target.value })} />
+            </label>
+            <label className="row-input">
+              <span>Weight today <small>{change === null ? 'morning, before food' : `${change > 0 ? '+' : ''}${change.toFixed(1)} kg vs day ${prev.day}`}</small></span>
+              <input type="number" step="0.1" inputMode="decimal" placeholder="kg" value={state.weighIns[day]?.weight ?? ''}
+                onChange={(e) => setWeighIn(day, { weight: e.target.value })} />
             </label>
           </div>
         </section>

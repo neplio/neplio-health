@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStore } from '../store'
 import WeightChart from '../components/WeightChart'
 import timetable from '../data/timetable.json'
-import { profile, dayForDate, dateForDay, fmtDate, dayScore, HABITS } from '../lib/plan'
+import { profile, dayForDate, dateForDay, fmtDate, dayScore, HABITS, weightSeries, weekAverage } from '../lib/plan'
 
 const toMin = (t) => { const [h, m] = t.split(':').map(Number); return (h === 0 ? 24 : h) * 60 + m }
 const to12 = (t) => {
@@ -12,6 +12,7 @@ const to12 = (t) => {
 
 export default function Timeline() {
   const { state, setWeighIn } = useStore()
+  const weights = weightSeries(state.weighIns)
   const today = dayForDate(state.startDate)
   const [now, setNow] = useState(new Date())
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(t) }, [])
@@ -60,20 +61,30 @@ export default function Timeline() {
           </div>
           <p className="muted small">Darker = more boxes ticked. A day with every box ticked is a win.</p>
 
-          <h2 className="mt">Weigh-ins</h2>
-          <p className="muted small">Once a week, same morning time, after the toilet, before food or water.</p>
+          <h2 className="mt">Daily weight</h2>
+          <p className="muted small">Every morning, same time, after the toilet, before food or water. Swings of 0.5–1 kg from one day to the next are normal — go by the 7-day average. Measure your waist on the weekly days.</p>
           <WeightChart weighIns={state.weighIns} />
           <table className="compact">
-            <thead><tr><th>Day</th><th>Date</th><th>Weight (kg)</th><th>Waist (cm)</th></tr></thead>
+            <thead><tr><th>Day</th><th>Date</th><th>Weight (kg)</th><th>Change</th><th>7-day avg</th><th>Waist (cm)</th></tr></thead>
             <tbody>
-              {profile.weighInDays.map((d) => (
-                <tr key={d} className={d === today ? 'today' : ''}>
-                  <td>Day {d}</td>
-                  <td>{fmtDate(dateForDay(state.startDate, d))}</td>
-                  <td><input type="number" step="0.1" value={state.weighIns[d]?.weight ?? ''} onChange={(e) => setWeighIn(d, { weight: e.target.value })} /></td>
-                  <td><input type="number" step="0.5" value={state.weighIns[d]?.waist ?? ''} onChange={(e) => setWeighIn(d, { waist: e.target.value })} /></td>
-                </tr>
-              ))}
+              {Array.from({ length: Math.min(Math.max(today, 1), profile.durationDays) }, (_, i) => Math.min(Math.max(today, 1), profile.durationDays) - i).map((d) => {
+                const prev = [...weights].reverse().find((p) => p.day < d)
+                const w = parseFloat(state.weighIns[d]?.weight)
+                const diff = prev && !isNaN(w) ? w - prev.w : null
+                const avg = !isNaN(w) ? weekAverage(weights, d) : null
+                return (
+                  <tr key={d} className={d === today ? 'today' : ''}>
+                    <td>Day {d}</td>
+                    <td>{fmtDate(dateForDay(state.startDate, d))}</td>
+                    <td><input type="number" step="0.1" inputMode="decimal" value={state.weighIns[d]?.weight ?? ''} onChange={(e) => setWeighIn(d, { weight: e.target.value })} /></td>
+                    <td className="muted">{diff === null ? '' : `${diff > 0 ? '+' : ''}${diff.toFixed(1)}`}</td>
+                    <td className="muted">{avg === null ? '' : avg.toFixed(1)}</td>
+                    <td>{profile.weighInDays.includes(d)
+                      ? <input type="number" step="0.5" value={state.weighIns[d]?.waist ?? ''} onChange={(e) => setWeighIn(d, { waist: e.target.value })} />
+                      : null}</td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </section>

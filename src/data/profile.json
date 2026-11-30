@@ -22,10 +22,10 @@
   ],
   "rules": [
     "No added sugar — no sugar in tea, no mithai, no cold drinks or packaged juice",
-    "No fried food — samosa, puri, pakora, namkeen, chips, fried litti",
+    "No fried food — samosa, pakoda, sel roti, fried momo, chips, namkeen",
     "No eating after 9:30 pm",
     "No alcohol",
-    "Less salt — no pickle or papad"
+    "Less salt — no packaged achar or papad"
   ],
   "safety": "Stop the walk and eat something if you feel dizzy, faint, have chest pain, or a racing heart. See a doctor if it happens again.",
   "weighInDays": [1, 8, 15, 22, 29, 36, 43, 50, 57, 64, 71, 78, 85, 92, 99, 100]

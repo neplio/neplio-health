@@ -52,7 +52,7 @@ export default function Kitchen() {
           <button className="btn" disabled={cooked} onClick={() => markCooked(day, requirements([day]))}>
             {cooked ? 'Cooked ✓ — stock deducted' : 'Mark day cooked · deduct stock'}
           </button>
-          <span className="muted small">Night before: boil eggs / make chilla batter. Lunch goes in a tiffin.</span>
+          <span className="muted small">Night before: soak chana or rajma, boil eggs.</span>
         </div>
       </section>
 

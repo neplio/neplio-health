@@ -4,7 +4,7 @@
   { "time": "06:50", "label": "Breakfast", "detail": "Quick — prepped the night before", "kind": "meal", "meal": "breakfast" },
   { "time": "07:00", "label": "Business day", "detail": "Carry a fruit and roasted chana for the afternoon" },
   { "time": "11:00", "label": "Lunch", "kind": "meal", "meal": "lunch" },
-  { "time": "14:00", "label": "Afternoon fruit", "kind": "meal", "meal": "fruit" },
+  { "time": "14:00", "label": "Afternoon fruit", "detail": "1 seasonal fruit", "kind": "meal", "meal": "fruit" },
   { "time": "17:00", "label": "Evening snack", "detail": "Tea without sugar + small snack", "kind": "meal", "meal": "snack" },
   { "time": "21:00", "label": "Dinner", "detail": "Finish by 9:30 pm", "kind": "meal", "meal": "dinner" },
   { "time": "21:45", "label": "Post-dinner walk", "detail": "15–30 min", "kind": "exercise" },

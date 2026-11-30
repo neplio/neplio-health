@@ -1,5 +1,5 @@
 import { useStore } from '../store'
-import { dietRoster, MEALS, dayForDate, dateForDay, fmtDate } from '../lib/plan'
+import { dietRoster, MEALS, dayForDate, dateForDay, fmtDay } from '../lib/plan'
 import mealOptions from '../data/mealOptions.json'
 
 const HEAD = { breakfast: 'Breakfast', fruit: 'Fruit', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' }
@@ -13,7 +13,7 @@ export default function Food() {
       <header className="page-head">
         <p className="eyebrow">~1,700–1,800 kcal a day</p>
         <h1>Food roster</h1>
-        <p className="muted">Tap a meal once it’s eaten. Litti chokha lands every 7th day as the weekly treat.</p>
+        <p className="muted">Tap a meal once it’s eaten. Lunch and dinner follow the weekday; breakfast and snacks rotate.</p>
       </header>
 
       <div className="table-wrap">
@@ -26,7 +26,7 @@ export default function Food() {
               const meals = state.log[d.day]?.meals || {}
               return (
                 <tr key={d.day} className={d.day === today ? 'today' : ''}>
-                  <td className="day-cell"><strong>{d.day}</strong><small>{fmtDate(dateForDay(state.startDate, d.day))}</small></td>
+                  <td className="day-cell"><strong>{d.day}</strong><small>{fmtDay(dateForDay(state.startDate, d.day))}</small></td>
                   {MEALS.map((m) => (
                     <td key={m}>
                       <button className={`cell-btn ${meals[m] ? 'done' : ''}`} onClick={() => toggleMeal(d.day, m)}>{d[m]}</button>

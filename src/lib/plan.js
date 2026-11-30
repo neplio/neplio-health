@@ -56,5 +56,19 @@ export function requirements(days) {
   return totals
 }
 
+/** Logged weights as [{ day, w }] sorted by day, skipping blanks. */
+export function weightSeries(weighIns = {}) {
+  return Object.entries(weighIns)
+    .map(([day, e]) => ({ day: Number(day), w: parseFloat(e?.weight) }))
+    .filter((p) => !isNaN(p.w))
+    .sort((a, b) => a.day - b.day)
+}
+
+/** Average of the weights logged in the 7 days ending on `day`. */
+export function weekAverage(series, day) {
+  const win = series.filter((p) => p.day > day - 7 && p.day <= day)
+  return win.length ? win.reduce((s, p) => s + p.w, 0) / win.length : null
+}
+
 export const ingredient = (id) => inventory.find((i) => i.id === id)
 export { profile, dietRoster, exerciseRoster, recipes, inventory }

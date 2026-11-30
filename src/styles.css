@@ -134,6 +134,7 @@ table.compact input { width: 80px; }
 .chart { width: 100%; height: auto; margin: 8px 0 12px; }
 .chart-line { fill: none; stroke: var(--accent); stroke-width: 2; }
 .chart-dot { fill: var(--accent); }
+.chart-faint { opacity: .45; }
 .chart-target { stroke: var(--muted); stroke-dasharray: 3 3; }
 .chart-label, .chart-axis { fill: var(--muted); font-size: 9px; }
 
