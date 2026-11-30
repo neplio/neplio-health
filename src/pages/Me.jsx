@@ -3,7 +3,7 @@ import Check from '../components/Check'
 import { profile, diet, exercise, clampDay, dayForDate, dateForDay, fmtDay, MEALS, MEAL_LABELS, HABITS, dayScore } from '../lib/plan'
 
 export default function Me() {
-  const { state, updateDay, toggleMeal, setStartDate } = useStore()
+  const { state, updateDay, toggleMeal } = useStore()
   const rawDay = dayForDate(state.startDate)
   const day = clampDay(rawDay)
   const entry = state.log[day] || {}
@@ -79,7 +79,7 @@ export default function Me() {
             <dt>Oil</dt><dd>{profile.dailyTargets.oilTsp} tsp / day</dd>
             <dt>Sleep</dt><dd>{profile.dailyTargets.sleepHours} h</dd>
             <dt>Start date</dt>
-            <dd><input type="date" value={state.startDate} onChange={(e) => e.target.value && setStartDate(e.target.value)} /></dd>
+            <dd>{fmtDay(dateForDay(state.startDate, 1))}</dd>
           </dl>
         </section>
       </div>

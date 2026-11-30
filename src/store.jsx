@@ -4,8 +4,6 @@ import { profile, inventory } from './lib/plan'
 const KEY = 'neplio-health/v1'
 
 const initial = () => ({
-  startDate: profile.defaultStartDate,
-  defaultStartDate: profile.defaultStartDate,
   log: {},       // { [day]: { morningWalk, eveningWalk, water, clean, dinnerBy9, steps, meals: {breakfast: true}, note } }
   weighIns: { 1: { weight: profile.startWeightKg, waist: '' } },
   stock: Object.fromEntries(inventory.map((i) => [i.id, i.stock])),
@@ -15,12 +13,7 @@ const initial = () => ({
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY))
-    if (saved) {
-      // If the user never picked their own date, follow the plan's default start date.
-      const seenDefault = saved.defaultStartDate ?? '2026-10-21'
-      const startDate = saved.startDate === seenDefault ? profile.defaultStartDate : saved.startDate
-      return { ...initial(), ...saved, startDate, defaultStartDate: profile.defaultStartDate, stock: { ...initial().stock, ...saved.stock } }
-    }
+    if (saved) return { ...initial(), ...saved, stock: { ...initial().stock, ...saved.stock } }
   } catch {}
   return initial()
 }
@@ -30,12 +23,13 @@ const Ctx = createContext(null)
 export function StoreProvider({ children }) {
   const [state, setState] = useState(load)
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {}
+    const { startDate, defaultStartDate, ...rest } = state
+    try { localStorage.setItem(KEY, JSON.stringify(rest)) } catch {}
   }, [state])
 
   const api = {
-    state,
-    setStartDate: (startDate) => setState((s) => ({ ...s, startDate })),
+    // The start date always comes from profile.json — it is never saved in the browser.
+    state: { ...state, startDate: profile.defaultStartDate },
     updateDay: (day, patch) =>
       setState((s) => ({ ...s, log: { ...s.log, [day]: { ...s.log[day], ...patch } } })),
     toggleMeal: (day, meal) =>
@@ -61,7 +55,8 @@ export function StoreProvider({ children }) {
         return { ...s, stock, cooked: [...s.cooked, day] }
       }),
     exportFile: () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
+      const { startDate, defaultStartDate, ...rest } = state
+      const blob = new Blob([JSON.stringify(rest, null, 2)], { type: 'application/json' })
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
       a.download = `neplio-health-${new Date().toISOString().slice(0, 10)}.json`
@@ -70,7 +65,8 @@ export function StoreProvider({ children }) {
     },
     importFile: async (file) => {
       const data = JSON.parse(await file.text())
-      setState({ ...initial(), ...data })
+      const { startDate, defaultStartDate, ...rest } = data
+      setState({ ...initial(), ...rest })
     },
     reset: () => setState(initial()),
   }
