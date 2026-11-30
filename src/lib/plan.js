@@ -16,7 +16,7 @@ export const HABITS = [
   { id: 'eveningWalk', label: 'Evening walk' },
   { id: 'water', label: 'Water 3 L' },
   { id: 'clean', label: 'No sugar / fried' },
-  { id: 'dinnerBy9', label: 'Dinner by 9 pm' },
+  { id: 'dinnerBy9', label: 'Dinner done by 9:30 pm' },
 ]
 
 const DAY_MS = 86400000
