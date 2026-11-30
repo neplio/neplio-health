@@ -19,7 +19,7 @@ const fromHash = () => TABS.find((t) => `#${t.id}` === location.hash)?.id || 'me
 
 export default function App() {
   const [tab, setTab] = useState(fromHash)
-  const { exportFile, importFile, reset } = useStore()
+  const { exportFile, importFile, reset, sync, retrySave } = useStore()
   const fileRef = useRef()
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function App() {
       <main><Page /></main>
 
       <footer className="foot">
-        <span>Saved in this browser. Back it up as a file:</span>
+        <SyncStatus sync={sync} onRetry={retrySave} />
         <button onClick={exportFile}>Export</button>
         <button onClick={() => fileRef.current.click()}>Import</button>
         <button onClick={() => confirm('Clear all progress, weigh-ins and stock?') && reset()}>Reset</button>
@@ -58,4 +58,18 @@ export default function App() {
       </footer>
     </div>
   )
+}
+
+const ago = (iso) => {
+  if (!iso) return ''
+  const mins = Math.round((Date.now() - new Date(iso)) / 60000)
+  return mins < 1 ? 'just now' : mins < 60 ? `${mins} min ago` : new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
+}
+
+function SyncStatus({ sync, onRetry }) {
+  if (sync.status === 'failed') {
+    return <span className="warn">Not saved — check your connection. <button onClick={onRetry}>Retry</button></span>
+  }
+  if (sync.status !== 'saved') return <span>Saving to progress.json…</span>
+  return <span>Synced to progress.json{sync.at ? ` · ${ago(sync.at)}` : ''}</span>
 }

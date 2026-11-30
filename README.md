@@ -1,13 +1,21 @@
 # Neplio Health
 
-A frontend-only tracker for the 100-day fat loss roster (`docs/21-Day Fat Loss Roster — Dipesh.docx`).
-React + Vite, no backend.
+A tracker for the 100-day fat loss roster (`docs/21-Day Fat Loss Roster — Dipesh.docx`).
+React + Vite, plus one Vercel Function that syncs progress.
 
 ```
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # static site in dist/
+npx vercel env pull .env.local   # APP_PASSCODE + BLOB_READ_WRITE_TOKEN
+npx vercel dev                   # app + /api/progress
+npm run build                    # static site in dist/
 ```
+
+## Progress sync
+
+Ticks, weights, notes and stock are saved to `progress.json` in a private Vercel Blob store through
+`api/progress.js`, so every device sees the same data. Each request needs the passcode
+(`APP_PASSCODE` env var); the app asks for it once per device. Change it in Vercel → Settings →
+Environment Variables and redeploy. `npm run dev` alone has no `/api`, so use `vercel dev` locally.
 
 ## Views
 

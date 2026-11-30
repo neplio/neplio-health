@@ -168,3 +168,8 @@ table.compact input { width: 80px; }
 
 .foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; color: var(--muted); }
 .foot button { background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.gate { max-width: 320px; margin: 18vh auto 0; padding: 0 16px; }
+.gate form { display: grid; gap: 12px; }
+.gate input { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.warn { color: var(--warn); }
